@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Myriad Dao Wiki</title>
+<meta name="claude:search" content="A wiki for the Myriad Dao Cultivation mod for Minecraft 1.21.1 (NeoForge): paths and the 25 realms, breakthroughs, combat, controls, professions, spirit beasts, overlords, worlds and sects. Styled like a xianxia scripture of ink, vermilion lacquer and gold, with an ink-wash mountain you climb realm by realm and a searchable changelog of every release.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Ma+Shan+Zheng&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference with occasion warmth: a sect's scripture hall, ornate but readable
+   IDEA a cultivation manual bound in vermilion lacquer: gold-rimmed panels, cloud-curl corners, a red seal
+   PICTURE an ink-wash mountain of 25 realm nodes; pick a path, click a realm, see its name; clouds mark ascension
+   COLOUR paper white / night ink ground, vermilion lacquer bands, gold rims, jade for the climbing path
+   TYPE Marcellus for carved titles, Ma Shan Zheng brush glyphs, Source Sans 3 for text
+   LAYOUT title band, nav row, mountain full width with realm plate; sections in two columns, one on phones */
+:root{color-scheme:light dark;--bg:light-dark(#faf8f4,#120f0e);--panel:light-dark(#ffffff,#1c1715);--ink:light-dark(#1a1411,#efe6d8);--soft:light-dark(#5b4f47,#b8aa98);--line:light-dark(#e2d6c2,#3a2f28);--ver:#a8231b;--verD:#6e140f;--gold:light-dark(#9a7424,#d4ad55);--goldB:#d4ad55;--jade:light-dark(#21735f,#5cc2a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--jade)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.top{background:radial-gradient(120% 140% at 85% 0%,#c1342a 0%,var(--ver) 40%,var(--verD) 100%);color:#fbefd9;padding-block:28px 0;padding-inline:max(5vw,16px);position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--goldB),transparent)}
+.hd{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.seal{flex:none;width:78px;height:78px;border:3px solid #fbefd9;border-radius:6px;display:grid;place-items:center;font:44px/1 "Ma Shan Zheng",serif;color:#fbefd9;box-shadow:inset 0 0 0 3px var(--verD),inset 0 0 0 5px #fbefd9;writing-mode:vertical-rl}
+.hd h1{font-size:clamp(36px,5.4vw,56px)}
+.hd p{margin:6px 0 0;color:#f3d9b8;max-width:62ch}
+.meta{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #f1cf8f;color:#fbefd9;border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap;background:#0000001f}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;margin-top:22px;scrollbar-width:none}
+nav a{flex:none;color:#fbefd9;text-decoration:none;padding:10px 14px;font-size:15px;border-radius:6px 6px 0 0;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:#00000033;outline:none;box-shadow:inset 0 -2px 0 var(--goldB)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+.hero{background:#0d1418;color:#eee3cf;padding-inline:max(5vw,16px);padding-block:22px 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:stretch}
+.fig{position:relative;min-height:440px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #d4ad5566,0 0 0 5px #0d1418,0 0 0 6px #d4ad5533}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:13px "Source Sans 3",sans-serif;paint-order:stroke;stroke:#0d1418;stroke-width:4px}
+.node{cursor:pointer}
+.node:focus-visible circle.r{stroke:#fff;stroke-width:3}
+.plate{display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 15px "Source Sans 3",sans-serif;color:#eee3cf;background:#ffffff10;border:1px solid #d4ad5555;border-radius:6px;padding:9px 12px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ver);border-color:var(--goldB);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--goldB);outline-offset:2px}
+.realm{flex:1;border:1px solid #d4ad5577;border-radius:10px;padding:20px;background:linear-gradient(#ffffff08,#ffffff02);position:relative}
+.realm::before,.realm::after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--goldB);opacity:.8}
+.realm::before{top:6px;left:6px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.realm::after{bottom:6px;right:6px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.realm .n{font:15px Marcellus,serif;color:#d4ad55}
+.realm .nm{font:32px/1.1 Marcellus,serif;margin:6px 0 10px;color:#fff}
+.realm p{color:#cfc3ae;font-size:15.5px}
+.hint{font-size:14px;color:#a89c88}
+.sec:nth-of-type(even){background:light-dark(#f3eee5,#17120f)}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.head .g{font:30px/1 "Ma Shan Zheng",serif;color:var(--ver)}
+.head p{flex-basis:100%;margin:6px 0 0;color:var(--soft);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;position:relative;box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px color-mix(in srgb,var(--gold) 30%,transparent)}
+.card .k{font:28px/1 "Ma Shan Zheng",serif;color:var(--ver);float:right;margin-left:8px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ul.dot{padding-left:0;list-style:none;margin:0 0 12px}
+ul.dot li{padding-left:20px;position:relative;margin-bottom:6px}
+ul.dot li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:15px Marcellus,serif;color:var(--gold);background:color-mix(in srgb,var(--ver) 8%,var(--panel))}
+tr:last-child td{border-bottom:0}
+kbd{font:600 14px "Source Sans 3",sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:1px 7px;background:var(--bg);white-space:nowrap}
+.tool{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.tool input{font:16px "Source Sans 3",sans-serif;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:min(100%,340px)}
+.tool input:focus-visible{outline:2px solid var(--gold)}
+.era{font:600 15px "Source Sans 3",sans-serif;padding:8px 14px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.era[aria-pressed=true]{background:var(--ver);color:#fff;border-color:var(--ver)}
+.era:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.count{color:var(--soft);font-size:15px;margin-left:auto}
+.log{list-style:none;margin:0;padding:0;border-left:2px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.log li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:18px;padding:12px 0 12px 18px;position:relative}
+.log li::before{content:"";position:absolute;left:-6px;top:20px;width:10px;height:10px;background:var(--bg);border:2px solid var(--gold);transform:rotate(45deg)}
+.log .v{font:22px/1.2 Marcellus,serif;color:var(--gold);white-space:nowrap}
+.log h3{font-size:19px}
+.log p{margin:0;color:var(--soft)}
+.log .cur{display:inline-block;font:600 13px "Source Sans 3",sans-serif;color:#fff;background:var(--jade);border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:3px}
+.erah{font:26px Marcellus,serif;color:var(--ver);padding:20px 0 4px 18px}
+.empty{padding:20px;color:var(--soft)}
+footer{background:#0d1418;color:#cfc3ae;text-align:center}
+footer .g{font:40px "Ma Shan Zheng",serif;color:var(--goldB);display:block}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.fig{min-height:380px}.meta{margin-left:0}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 8px}.log li{grid-template-columns:minmax(0,1fr);gap:2px}.seal{width:60px;height:60px;font-size:32px}.fig{min-height:340px}.count{margin-left:0;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mist{animation:none!important}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="hd">
+   <div class="seal" aria-hidden="true">萬道</div>
+   <div>
+    <h1>Myriad Dao Cultivation Wiki</h1>
+    <p>Begin as a mortal and rise to rule the heavens. A xianxia cultivation overhaul for Minecraft that needs no other mods.</p>
+   </div>
+   <div class="meta"><span class="chip">Version 6.6.0</span><span class="chip">Minecraft 1.21.1</span><span class="chip">NeoForge 21.1.x</span></div>
+  </div>
+  <nav class="scroll" aria-label="Sections">
+   <a href="#start">Getting started</a><a href="#paths">Paths</a><a href="#breakthrough">Breakthroughs</a><a href="#combat">Combat</a><a href="#controls">Controls</a><a href="#professions">Professions</a><a href="#beasts">Spirit beasts</a><a href="#overlords">Overlords</a><a href="#worlds">Worlds</a><a href="#sects">Sects</a><a href="#changelog">Changelog</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero" aria-label="The 25 realms">
+ <div class="wrap">
+  <div class="fig" id="fig"><svg id="mtn" role="img" aria-label="Ink-wash mountain with 25 realm nodes climbing to the summit"></svg></div>
+  <div class="plate">
+   <div class="tabs" id="tabs" role="group" aria-label="Cultivation path"></div>
+   <div class="realm" aria-live="polite">
+    <div class="n" id="rn"></div>
+    <div class="nm" id="rname"></div>
+    <p id="rdesc"></p>
+   </div>
+   <p class="hint">Every path climbs 25 realms of 10 layers. Click a realm on the mountain, or use the arrow keys on it. Realms 21 to 25 lie above the sea of clouds, in the Immortal Realm.</p>
+  </div>
+ </div>
+</section>
+
+<main>
+<section class="band sec" id="start"><div class="wrap">
+ <div class="head"><span class="g">入門</span><h2>Getting started</h2><p>You are born with a spirit root, a physique and a bloodline. Everything else you earn.</p></div>
+ <div class="grid">
+  <div class="card"><span class="k">一</span><h3>Choose your path</h3><p>Press <kbd>K</kbd> to open the Cultivation menu and pick one of five paths. Your bloodline is rolled at that moment, from Mortal up to True Dragon, Phoenix, Kunpeng or Chaos.</p></div>
+  <div class="card"><span class="k">二</span><h3>Follow the Dao Codex</h3><p>You receive the Dao Codex on first join. Its six chapters (First Steps, Combat, The World, Sect &amp; Colony, Bonds &amp; Family, Ascension) set goals and give rewards as you go.</p></div>
+  <div class="card"><span class="k">三</span><h3>Meditate</h3><p>Press <kbd>V</kbd> to meditate. Qi density matters: cushions, gathering arrays, spirit veins, sect halls and the Heavens all speed cultivation. The first five realms are deliberately slow.</p></div>
+  <div class="card"><span class="k">四</span><h3>Install</h3><ul class="dot"><li>Minecraft 1.21.1 with NeoForge 21.1.x</li><li>No other mods required</li><li>Optional: Epic Fight (move sets and posture), Veil (HDR bloom and cinematic shaders), JEI (alchemy and forging recipes), Create Aeronautics (qi-powered block ships)</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band sec" id="paths"><div class="wrap">
+ <div class="head"><span class="g">道途</span><h2>Five paths, one summit</h2><p>Each path has its own realm names, its own way of growing and its own Peak Art at the final realm.</p></div>
+ <div class="grid" id="pathCards"></div>
+ <div class="cols" style="margin-top:28px">
+  <div><h3>What you are born with</h3><ul class="dot">
+   <li><b>Spirit roots and physiques</b> set your talent and your elemental affinity, which grows as you live in the world.</li>
+   <li><b>36 bloodlines</b>, each with an active Bloodline Art on <kbd>B</kbd>. Rarer bloodlines give bigger boosts. A Bloodline Awakening Pill rerolls it, never lowering the rarity.</li>
+   <li><b>14 heart methods</b> set the nature of your qi. Arts that match it are strong; arts that clash risk qi deviation.</li></ul></div>
+  <div><h3>What you build</h3><ul class="dot">
+   <li><b>95 martial manuals</b> of nine layers, each ending in a cinematic ultimate. Layers grow as you use the art.</li>
+   <li><b>Meridians</b>: open 104 acupoints across the twelve meridians and eight extraordinary vessels, up to the Microcosmic and Macrocosmic Orbits.</li>
+   <li><b>Body and soul tempering</b>, soul form and soul clones, secluded cultivation, dual cultivation, and reincarnation at the peak of realm 20.</li>
+   <li><b>Your own Dao</b>: fuse two perfected manuals whose elements pair, and hold up to three manuals of your own.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band sec" id="breakthrough"><div class="wrap">
+ <div class="head"><span class="g">渡劫</span><h2>Breakthroughs and tribulations</h2><p>Layers need only cultivation. Each new realm needs a foundation, a trial and the heavens' consent.</p></div>
+ <div class="grid">
+  <div class="card"><h3>The offering</h3><p>Spirit stones and treasures, tiered by realm, burned only if the breakthrough succeeds. From realm 5 it also needs a path essence: Sword Essence, Demon Cores, Star Iron, beast cores or Spirit Jade.</p></div>
+  <div class="card"><h3>A Dao condition</h3><p>One per realm, in rotation: battle insight (worthy foes slain), qi density (break through somewhere rich in qi) or Dao comprehension in one element. Realms 10, 15 and 20 also need an overlord slain.</p></div>
+  <div class="card"><h3>The Heart Demon</h3><p>Before realms 5, 10, 15 and 20 you face a reflection of yourself carrying your weapon and arts. Since 6.6 it also draws on what you have done: townsfolk you cut down, disciples you lost, rivals you humiliated.</p></div>
+  <div class="card"><h3>Tribulation</h3><p>Thunder, heavenly fire, frost calamity, heart shades, or swords for Sword Dao cultivators. Each major breakthrough opens a painted rite with its own sky, verse and trial.</p></div>
+  <div class="card"><h3>Above the clouds</h3><p>Realms 21 to 25 are cultivated only in the Immortal Realm. Each needs the Sovereign of the realm below defeated, and the last calls down the Envoy of the Heavenly Tribunal.</p></div>
+  <div class="card"><h3>Helping hands</h3><p>Foundation, Golden Core and Heaven-Defying pills, the sect's Ascension Altar, a rising qi tide in your element and dual cultivation with your Dao Companion all raise the odds.</p></div>
+ </div>
+</div></section>
+
+<section class="band sec" id="combat"><div class="wrap">
+ <div class="head"><span class="g">武</span><h2>Combat</h2><p>Posture, deflection and the five phases. Clicking alone will not carry you far.</p></div>
+ <div class="cols">
+  <div><ul class="dot">
+   <li><b>Posture</b>: hits, guarded blows and deflections fill it. When it breaks, your next melee hit is a <b>Deathblow</b> (triple damage; bosses take 2x plus 8% of max health).</li>
+   <li><b>Deflect</b> by pressing guard within about 0.3 s of a hit. It negates damage, smashes the attacker's posture and restores qi. Spamming guard shrinks the window.</li>
+   <li><b>Perilous</b> attacks glow red and cannot be guarded: dodge with <kbd>C</kbd> or jump. Every telegraphed blow shows a gold star and a chime first.</li>
+   <li><b>100+ weapons</b>, each family with a named combo style, plus martial stances, counter-steps, Flow from mixing blows, and Aura Reading.</li>
+   <li><b>Five phases</b>: water quenches fire, fire melts metal, metal fells wood, wood parts earth, earth dams water. Beams lock in power struggles and domains clash.</li>
+   <li><b>Magic treasures</b> such as the Sky-Swallowing Gourd, Soul-Shaking Bell and Demon-Suppressing Pagoda, plus illusion and size-changing body arts.</li></ul></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Path</th><th>Peak Art (<kbd>N</kbd>, final realm)</th></tr></thead><tbody>
+   <tr><td>Orthodox Qi</td><td>Heaven and Earth Return to One</td></tr>
+   <tr><td>Sword Dao</td><td>Ten Thousand Swords Return to the Ancestor</td></tr>
+   <tr><td>Body Refining</td><td>Heaven-Toppling Fist</td></tr>
+   <tr><td>Unorthodox Demonic</td><td>Abyss of Myriad Devoured Souls</td></tr>
+   <tr><td>Spirit Beast</td><td>Descent of the Primordial Ancestor</td></tr></tbody></table>
+   <p class="hint" style="color:var(--soft);margin-top:10px">A Peak Art costs half your qi, roots you while the camera circles, and lands at 3.6 s. Three-minute cooldown.</p></div>
+ </div>
+</div></section>
+
+<section class="band sec" id="controls"><div class="wrap">
+ <div class="head"><span class="g">法訣</span><h2>Controls</h2><p>Every key can be rebound in Controls. Unbound actions are reachable from the menu dock.</p></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Key</th><th>Action</th><th>Key</th><th>Action</th></tr></thead><tbody id="keys"></tbody></table></div>
+</div></section>
+
+<section class="band sec" id="professions"><div class="wrap">
+ <div class="head"><span class="g">百藝</span><h2>Eight professions</h2><p>Each has ranks from Novice to Saint, arts on <kbd>U</kbd>, and a skill-based minigame where it matters.</p></div>
+ <div class="grid" id="profs"></div>
+</div></section>
+
+<section class="band sec" id="beasts"><div class="wrap">
+ <div class="head"><span class="g">靈獸</span><h2>Spirit beasts</h2><p>Wolves, tigers, cranes, qilin and nine-tailed foxes roam the Spirit Beast Wilds. Weaken one, then offer a beast core.</p></div>
+ <div class="cols">
+  <div><ul class="dot">
+   <li><b>Roster</b> (<kbd>Y</kbd>): up to 12 beasts, 3 at your side. Call, store, summon or free them; give orders to follow, attack, defend, guard or forage.</li>
+   <li><b>Growth</b>: their health, strength and armor are a share of yours. Beast realms run from Mortal Beast to Beast Sovereign; feed a core at the cap to break through.</li>
+   <li><b>Bond</b> (0 to 10): no fall damage at 3, lifesteal at 5, it takes a third of your blows at 7, and at 10 it dies to save you once every 20 minutes.</li>
+   <li><b>Gear</b>: Jade, Star-Iron and Immortal collars, the Cloud-Silk Saddle, and charms. Sneak + <kbd>B</kbd> fuses with your beast for 20 seconds.</li>
+   <li><b>The beast path</b>: be born a beast yourself and take human form at the Transformation realm.</li></ul></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Level</th><th>Milestone</th></tr></thead><tbody>
+   <tr><td>10</td><td>A second-element technique</td></tr><tr><td>20</td><td>Swift mount</td></tr><tr><td>30</td><td>Guardian shield on you at low health</td></tr><tr><td>40</td><td>Beast ultimate</td></tr><tr><td>50</td><td>True form</td></tr><tr><td>60</td><td>Beast domain</td></tr></tbody></table></div>
+ </div>
+</div></section>
+
+<section class="band sec" id="overlords"><div class="wrap">
+ <div class="head"><span class="g">霸主</span><h2>23 overlords</h2><p>Each has phases, telegraphed attacks and exposed windows. Offer a spirit stone at its altar, then claim its legendary weapon and inheritance scroll.</p></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Where</th><th>Overlords</th></tr></thead><tbody id="bosses"></tbody></table></div>
+</div></section>
+
+<section class="band sec" id="worlds"><div class="wrap">
+ <div class="head"><span class="g">諸天</span><h2>Worlds</h2><p>Over 70 hand-built site types in traditional architecture, each world in its own style, under a lunar calendar of twelve eight-day months.</p></div>
+ <div class="grid" id="worldCards"></div>
+</div></section>
+
+<section class="band sec" id="sects"><div class="wrap">
+ <div class="head"><span class="g">宗門</span><h2>Sects and society</h2><p>The world is full of people with moods, memories and ambitions of their own.</p></div>
+ <div class="grid">
+  <div class="card"><h3>Found a sect</h3><p>Place a Sect Founding Stele. Disciples build it, take jobs, eat, sleep, cultivate and rise to Elder. Upgrade halls, send caravans and expeditions, answer petitions, and go to war with rivals or ally with them. <kbd>I</kbd> opens the Sect Hall.</p></div>
+  <div class="card"><h3>Talk to everyone</h3><p>NPCs have personalities, moods and affection. Befriend them, give gifts, and take a Dao Companion (NPC or player) for a wedding, dual cultivation and children who inherit your bloodline.</p></div>
+  <div class="card"><h3>Hide your realm</h3><p>Aura Concealment, learned at realm 4, makes the world read you as a third of your true realm, until the young master who looked down on you learns otherwise.</p></div>
+  <div class="card"><h3>The mortal realm</h3><p>Towns with drifting prices, caravans, festivals, plagues to cure, wanted posters, land deeds, and magistrates ruling under a seasonal imperial edict.</p></div>
+  <div class="card"><h3>Work and glory</h3><p>Quest boards, the Adventurers' Guild with ranks F to S, tournaments, challenge duels, named rivals who grow with you, and world events.</p></div>
+  <div class="card"><h3>After ascension</h3><p>Take a celestial post in the Jade Cloud City, found temples where mortals burn incense to you, and fly sky vessels between the peaks.</p></div>
+ </div>
+</div></section>
+
+<section class="band sec" id="changelog"><div class="wrap">
+ <div class="head"><span class="g">紀年</span><h2>Changelog</h2><p>Every release, newest first. Search by feature, or pick an era.</p></div>
+ <div class="tool">
+  <input id="q" type="search" placeholder="Search releases, e.g. tribulation" aria-label="Search the changelog">
+  <span id="eras" role="group" aria-label="Era" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+  <span class="count" id="count"></span>
+ </div>
+ <ul class="log" id="log"></ul>
+ <div class="card" style="margin-top:28px"><h3>Next on the road: 6.7 Sect diplomacy</h3><p>Envoys, trade pacts and marriages between sect heirs, built on the existing alliances, with betrayals that can start wars. It completes the v6 roadmap, "a world that moves".</p></div>
+</div></section>
+</main>
+
+<footer class="band"><span class="g">大道無涯</span><p>The heavens are vast and the Dao is endless. How far will you climb?</p></footer>
+
+<script>
+{
+const PATHS={
+ orthodox:{n:"Orthodox Qi",g:"正",d:"The only path that studies every element. Casting along the generating cycle empowers the next art, and it truly grows by sitting still: meditate beside fire, water, wood, metal and deep stone to temper the five phases.",r:["Qi Condensation","Foundation Establishment","Core Formation","Nascent Soul","Spirit Severing","Void Refinement","Body Integration","Mahayana","Tribulation Transcendence","True Immortal","Earth Immortal","Heaven Immortal","Mystic Immortal","Golden Immortal","Taiyi Golden Immortal","Daluo Golden Immortal","Immortal Venerable","Immortal Emperor","Dao Ancestor","Heavenly Dao Sovereign","Ascended Saint","Primal Chaos Immortal","Eternal Dao Lord","Myriad Realms Ancestor","Dao Beyond Heaven"]},
+ sword:{n:"Sword Dao",g:"劍",d:"Sword insight builds a permanent Sword Intent mastery in six stages. Sword cultivators ride a flying sword and face tribulations of swords.",r:["Sword Qi Sensing","Sword Qi Gathering","Sword Embryo","Sword Core","Sword Heart","Sword Intent","Sword Soul","Sword Domain","Heart-Sword Unity","Sword Spirit","Sword Saint","Sword Monarch","Myriad Swords","Sword Immortal","Sword Sovereign","Sword Emperor","Sword Venerable","Sword God","Sword Dao Ancestor","One Sword Above Heaven","Starsoul Sword","Sword of Primal Chaos","Eternal Sword Lord","Myriad Realms Sword","Sword Beyond Heaven"]},
+ body:{n:"Body Refining",g:"體",d:"Grows by taking and dealing blows. Blood qi boils, the body hardens from copper to vajra, and a single punch can level a field.",r:["Skin Tempering","Flesh Tempering","Bone Forging","Marrow Washing","Blood Transformation","Copper Body","Iron Body","Golden Body","Jade Body","Vajra Body","Heavenly Body","Dragon-Elephant Body","Star Body","Divine Body","Immortal Body","Primordial Body","Chaos Body","Undying Body","Myriad Dao Body","Body Above Heaven and Earth","Starsoul Body","Primal Chaos Body","Eternal Body","Myriad Realms Body","Body Beyond Heaven"]},
+ demonic:{n:"Unorthodox Demonic",g:"魔",d:"Grows by devouring cultivators, humans, heavenly creatures and demons, four times faster in the Asura Hell. Corruption can be stilled by meditation, and it pays to carry some.",r:["Blood Refining","Demonic Foundation","Blood Core","Demon Infant","Soul Devouring","Heart Demon","Asura","Demon Lord","Calamity Demon","Demon King","Blood Immortal","Hell Monarch","Devil Saint","Myriad Devils","Demon Emperor","Abyss Sovereign","Heaven-Devouring Demon","Demon God","Primordial Devil","Supreme Demon Ancestor","Fallen Star Devil","Primal Chaos Devil","Eternal Demon Lord","Myriad Realms Devourer","Devil Beyond Heaven"]},
+ beast:{n:"Spirit Beast",g:"獸",d:"Be born a Wolf, Tiger, Crane, Qilin or Nine-Tailed Fox. Devour beast cores to grow, and take human form at the Transformation realm, keeping ears and tails.",r:["Spirit Beast","Awakened Beast","Demon Beast","Beast Commander","Transformation","Demon King Beast","Great Demon King","Beast Monarch","Demon Emperor Beast","Holy Beast","Sacred Beast","Divine Beast","Primordial Beast","Ancient Divine Beast","Beast Sovereign","Chaos Beast","Heavenly Beast","Mythic Beast","Beast Ancestor","Primordial Beast God","Starsoul Beast","Primal Chaos Beast","Eternal Beast Lord","Myriad Realms Beast","Beast Beyond Heaven"]}
+};
+const NOTE=i=>{const a=[];if([4,9,14,19].includes(i))a.push("A Heart Demon trial guards the way in.");if([9,14,19].includes(i))a.push("An overlord must fall during the realm before.");if(i===20)a.push("Needs ascension to the Immortal Realm of Ten Thousand Peaks.");if(i>20&&i<24)a.push("The Sovereign of the realm below must be defeated.");if(i===24)a.push("Attempting it calls down the Envoy of the Heavenly Tribunal.");if(i===0)a.push("Where every mortal begins. The first five realms are slow on purpose.");if(i===19)a.push("At its tenth layer you may reincarnate with permanent bonuses.");return a.join(" ")||"Ten layers of cultivation, then a breakthrough with offering, Dao condition and tribulation."};
+let path="orthodox",sel=0;
+const tabs=document.getElementById("tabs");
+tabs.innerHTML=Object.entries(PATHS).map(([k,p])=>`<button type="button" data-p="${k}" aria-pressed="${k===path}">${p.n}</button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;path=b.dataset.p;for(const x of tabs.children)x.setAttribute("aria-pressed",x===b);plate();draw()});
+const plate=()=>{const p=PATHS[path];document.getElementById("rn").textContent=`${p.n} · realm ${sel+1} of 25`;document.getElementById("rname").textContent=p.r[sel];document.getElementById("rdesc").textContent=NOTE(sel)};
+document.getElementById("pathCards").innerHTML=Object.values(PATHS).map(p=>`<div class="card"><span class="k">${p.g}</span><h3>${p.n}</h3><p>${p.d}</p><p style="color:var(--soft);font-size:15px">${p.r[0]} → ${p.r[19]} → ${p.r[24]}</p></div>`).join("");
+const s=document.getElementById("mtn");
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const ridge=(W,base,amp,n,sd)=>{seed=sd;let d=`M0 ${base}`;for(let i=0;i<=n;i++){const x=W*i/n;d+=` L${x.toFixed(1)} ${(base-amp*(.35+.65*rnd())).toFixed(1)}`}return d+` L${W} 2000 L0 2000Z`};
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const cx=W*.5,top=36,bot=H-34;const pts=[];
+ for(let i=0;i<25;i++){const t=i/24;const y=bot-t*(bot-top-8);const sw=Math.min(W*.3,260)*(1-t*.78);pts.push([cx+Math.sin(t*Math.PI*4.5+.4)*sw,y])}
+ const cloudY=(pts[19][1]+pts[20][1])/2;
+ const peak=`M${cx-W*.62} ${H} C ${cx-W*.3} ${H*.7}, ${cx-W*.12} ${top+60}, ${cx} ${top-6} C ${cx+W*.1} ${top+50}, ${cx+W*.32} ${H*.62}, ${cx+W*.66} ${H} Z`;
+ const shade=`M${cx} ${top-6} C ${cx+W*.1} ${top+50}, ${cx+W*.32} ${H*.62}, ${cx+W*.66} ${H} L ${cx+W*.05} ${H} C ${cx+W*.07} ${H*.6}, ${cx+W*.02} ${top+90}, ${cx} ${top-6}Z`;
+ let route=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<25;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];route+=` Q ${x0} ${(y0+y1)/2} ${x1} ${y1}`}
+ const reach=pts.slice(0,sel+1);let done=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<reach.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];done+=` Q ${x0} ${(y0+y1)/2} ${x1} ${y1}`}
+ seed=11;let clouds="";for(let i=0;i<14;i++){const x=rnd()*W*1.2-W*.1,w=60+rnd()*140;clouds+=`<ellipse cx="${x.toFixed(0)}" cy="${(cloudY+(rnd()-.5)*22).toFixed(0)}" rx="${w.toFixed(0)}" ry="${(10+rnd()*10).toFixed(0)}"/>`}
+ seed=3;let stars="";for(let i=0;i<40;i++)stars+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*H*.45).toFixed(0)}" r="${(rnd()*1.3+.3).toFixed(1)}"/>`;
+ const nodes=pts.map(([x,y],i)=>{const on=i===sel,past=i<sel,above=i>=20;const r=on?11:(i%5===4?8:6);const fill=on?"#ffffff":past?"#5cc2a5":above?"#d4ad55":"#0d1418";const st=on?"#d4ad55":above?"#fff3cf":"#5cc2a5";
+  const lab=(i%5===4||on||i===0)?`<text x="${x+(x<cx?-16:16)}" y="${y+4}" text-anchor="${x<cx?"end":"start"}" fill="${on?"#fff":"#d9ccb3"}">${on?PATHS[path].r[i]:"Realm "+(i+1)}</text>`:"";
+  return `<g class="node" tabindex="${on?0:-1}" data-i="${i}" role="button" aria-label="Realm ${i+1}: ${PATHS[path].r[i]}"><circle cx="${x}" cy="${y}" r="18" fill="transparent"/><circle class="r" cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${st}" stroke-width="2"/>${lab}</g>`}).join("");
+ s.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1620"/><stop offset=".55" stop-color="#1e2c33"/><stop offset="1" stop-color="#4a2a22"/></linearGradient>
+ <linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d2"/><stop offset=".22" stop-color="#6d7a78"/><stop offset="1" stop-color="#1a2226"/></linearGradient>
+ <radialGradient id="moon"><stop offset="0" stop-color="#fff6dc"/><stop offset=".5" stop-color="#f1d79a" stop-opacity=".5"/><stop offset="1" stop-color="#f1d79a" stop-opacity="0"/></radialGradient></defs>
+ <rect width="${W}" height="${H}" fill="url(#sky)"/><g fill="#fff6dc" opacity=".55">${stars}</g>
+ <circle cx="${W*.84}" cy="${H*.2}" r="70" fill="url(#moon)"/><circle cx="${W*.84}" cy="${H*.2}" r="26" fill="#fbecc4"/>
+ <path d="${ridge(W,H*.62,H*.22,9,5)}" fill="#2a3a40" opacity=".55"/>
+ <path d="${ridge(W,H*.76,H*.2,12,9)}" fill="#1f2c31" opacity=".8"/>
+ <path d="${peak}" fill="url(#pk)"/><path d="${shade}" fill="#0b1114" opacity=".35"/>
+ <path d="${ridge(W,H*.97,H*.14,16,21)}" fill="#111a1e"/>
+ <path d="${route}" fill="none" stroke="#d4ad55" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 6"/>
+ <path d="${done}" fill="none" stroke="#5cc2a5" stroke-width="3.5" stroke-linecap="round"/>
+ <g class="mist" fill="#eef3f2" opacity=".78" style="animation:drift 14s ease-in-out infinite alternate">${clouds}</g>
+ <text x="16" y="${cloudY-14}" fill="#eef3f2" style="font:15px Marcellus,serif">Sea of clouds · ascension</text>
+ ${nodes}`;
+};
+s.addEventListener("click",e=>{const g=e.target.closest(".node");if(!g)return;sel=+g.dataset.i;plate();draw();s.querySelector(`.node[data-i="${sel}"]`)?.focus()});
+s.addEventListener("keydown",e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d===undefined)return;e.preventDefault();sel=Math.max(0,Math.min(24,sel+d));plate();draw();s.querySelector(`.node[data-i="${sel}"]`)?.focus()});
+const ro=new ResizeObserver(draw);ro.observe(s);plate();draw();
+
+const KEYS=[["K","Cultivation menu"],["R","Cast selected technique"],["Alt+1–9","Cast slot 1–9"],["Z","Cycle technique slot"],["` (hold)","Technique wheel"],["V","Meditate"],["Right-click hold / X","Guard; tap just before a hit to deflect"],["C","Dodge"],["G","Weapon art"],["B","Bloodline art (sneak: beast fusion)"],["N","Peak Art"],["P","Soul form"],["O","Soul clone orders"],["Y","Spirit beast roster"],["U","Profession art (sneak: cycle)"],[".","Cycle martial stance"],["]","Arts of the Brush"],["H","Over-the-shoulder camera"],["J","Spatial storage"],["Caps Lock","Spirit sense"],[",","Atlas"],["I","Sect Hall"],["[ / ]","Previous / next menu"],["Tab","Switch menu section"]];
+let kr="";for(let i=0;i<KEYS.length;i+=2){const a=KEYS[i],b=KEYS[i+1]||["",""];kr+=`<tr><td><kbd>${a[0]}</kbd></td><td>${a[1]}</td><td>${b[0]?`<kbd>${b[0]}</kbd>`:""}</td><td>${b[1]}</td></tr>`}
+document.getElementById("keys").innerHTML=kr;
+
+const PROF=[["藥","Herbalism","Gather spirit herbs and age them in the ground into 100-, 500- and 1000-year herbs that glow and lift pill quality."],["丹","Alchemy","Refine pills at a Pill Furnace through three heat phases with telegraphed herb flares. Earn pill marks, from Crude to Legendary."],["鍛","Blacksmithing","Hammer-timing at the Spirit Forge, grade by grade. Socket and refine weapons; forge an overlord's legendary arm from its blueprint."],["陣","Formations","Barrier, Killing, Trap and Spirit flags; gathering arrays and sect defences."],["符","Talisman Craft","Array talismans in up to nine slots, from Technique Echo to Undying. Since 5.2 seals can be traced by hand."],["馴","Beast Taming","Tame, breed and evolve spirit beasts, and lead them in battle."],["傀","Puppetry","Carve or cast puppet parts, give them a core and fight on your strings. At the summit your soul divides into a second body."],["膳","Spirit Cuisine","Wok timing at a stove for long-lasting dishes. Raise a spirit carp until it leaps the Dragon Gate and becomes your dragon."]];
+document.getElementById("profs").innerHTML=PROF.map(([g,n,d])=>`<div class="card"><span class="k">${g}</span><h3>${n}</h3><p>${d}</p></div>`).join("");
+
+const BOSS=[["Spirit Beast Wilds","Spider Matriarch, Thunder Tiger King, Mountain Titan"],["Netherworld","Blood Moon Boar King, Ghost General, Heavenly Flame Spirit"],["Sword Tomb","Bone Sword Saint, Fallen Sword Emperor"],["Nine Heavens","Heavenly General, Tribulation Thunder Sovereign"],["Asura Hell","Yama, Asura Demon Lord, Heart Demon"],["Overworld","Corpse Refining Patriarch (forests); Abyssal Dragon King (Sunken Dragon Palace, deep ocean); Drowned Elder (Drowned Sect of the Azure Tide)"],["Secret realms and sect wars","Void Sovereign; Sect Patriarch"],["Immortal Realm (Sovereigns of the Peaks)","Snowcrown Qilin King (XX), Ninth-Sky Thunder Roc (XXI), Ancient Crag Giant (XXII), Cloudsea Mist Dragon (XXIII), Envoy of the Heavenly Tribunal (XXIV)"]];
+document.getElementById("bosses").innerHTML=BOSS.map(([w,b])=>`<tr><td><b>${w}</b></td><td>${b}</td></tr>`).join("");
+
+const WORLDS=[["Overworld","Grey tiles and red columns. Mortal towns, villages, walled cities, sealed cave abodes, the Sunken Dragon Palace."],["Spirit Beast Wilds","Thatched bamboo on stilts, beast dens and totem circles, home of the spirit beasts."],["Nine Heavens","Jade roofs and gold beams, floating isles, star terraces and heaven gates."],["Asura Hell","Steep black-red fortresses. Demonic cultivators grow four times faster here."],["Netherworld","Ghostly grey halls lit by soul lanterns, built on cavern floors."],["Sword Tomb","Weathered stone, sword monuments and ruins hung with cobwebs."],["Immortal Realm","1024 blocks tall: Ten Thousand Peaks above a sea of clouds, crowned by the Jade Cloud Celestial City."],["Your inner world","A floating land behind the Mustard Seed Seal that grows with your realm. Time runs faster, and your beasts and disciples live there."],["Secret realms","Rifts open onto floating isles; break three seals to open the Heaven Gate. Great Secret Realms open for the whole server."]];
+document.getElementById("worldCards").innerHTML=WORLDS.map(([n,d])=>`<div class="card"><h3>${n}</h3><p>${d}</p></div>`).join("");
+
+const LOG=[
+["6.6.0","Heart demons that remember","Your Dao heart keeps a ledger of up to twelve named regrets: townsfolk you cut down, disciples you lost, rivals you humiliated. The heart-demon trial turns them against you."],
+["6.5.0","Disciple stories","Personal disciples gain loyalty (0 to 100) and arcs of their own: an old grudge, a first love, a pull toward the demonic path. Neglected disciples may leave; well-taught ones can surpass you in one art."],
+["6.4.0","Land deeds","Survey with a compass; a reading of 55 or more marks land you can buy. A deed brings a house that grows from a blueprint and spirit-vein fields that pay rent in spirit stones."],
+["6.3.0","The dynasty","Magistrates rule the towns in the emperor's name. Each season an imperial edict changes the rules: curfews, cultivation bans, calls for sect tribute. Serve the court, defy it, or seat a new magistrate."],
+["6.2.0","Epidemics","Red Fever, Grey Lung, Bone Chill and Black Sweat strike towns, most often in the plague season. Hold the quarantine by formation and work out the cure at the furnace from the symptoms."],
+["6.1.0","Wanted posters and bounty hunters","Quest boards post bounties on demonic cultivators and bandit chiefs. Kill innocents and your own poster goes up, with hunters scaled to your realm."],
+["6.0.0","Qi tides","The v6 roadmap begins. Each element's qi rises and falls on the lunar calendar; a rising tide strengthens its techniques and the cultivation of those with its affinity. Forecast in the Cultivation menu."],
+["5.6.1","Bodies restored","Spirit beasts, overlords and demons return to their 5.5 bodies and textures, keeping 5.6.0's smoother animation."],
+["5.6.0","Living bodies","Smoother movement for beasts and bosses: gaits, swaying tails, crane wing beats, eased boss actions and gliding poses."],
+["5.5.0","HUD in the painted style","Health, qi, cultivation, intent, blood and posture bars become liquid ink; technique frames get gold rims with cloud-curl corners."],
+["5.4.4","Technique icons in ink and light","The 18 element backdrops behind every technique icon are repainted as ink washes over paper grain."],
+["5.4.3","New weapon icons","120 weapons across six grades and the 23 legendary arms are redrawn in the painted style."],
+["5.4.2","Puppets, sky-ship parts and the rest","Every remaining small icon is redrawn at 32 by 32, including 20 puppet parts."],
+["5.4.1","Treasures, relics and food","54 more icons redrawn in the painted style."],
+["5.4.0","Pills, stones, talismans and scrolls","The first redrawn icons: soft shading, a rim light, a glint and a clean outline."],
+["5.3.1","Threads of qi","Meditating beside spirit veins draws thin threads of light into you; exposed veins breathe curling wisps."],
+["5.3.0","Formations, auras and breakthroughs in ink","Meditation and breakthrough circles become drawn formation arrays. The classic look stays in Settings."],
+["5.2.0","Arts of the Brush","Paint your own techniques onto the world and trace talisman seals by hand, beside the manual arts."],
+["5.1.1","Element emblems and a fantasy barrier","Every element gets a crisp two-tone emblem."],
+["5.1.0","Techniques in ink and light","Beams and most technique shapes move to the new style: ink bands with a white-hot core."],
+["5.0.0","The restyle begins","A new \"ink and light\" effect style that stays vivid even in bright daylight."],
+["4.10.0","Mortal professions","Early-game work in towns, from the town doctor onward, for coin, jade, hearts and standing."],
+["4.9.0","Hidden identity, part two","Enter the Grand Tournament concealed as a nameless wanderer; auctioneers gain a daily Grand lot."],
+["4.8.0","Towns that remember","Towns remember who wrecked them, and ring their bells and fortify when raiders or demonic cultivators prowl."],
+["4.7.0","Living towns","Shop prices drift with the season and festivals; merchant caravans travel the roads."],
+["4.6.0","Effects that hold their frame rate","Effect density setting (Full, Medium, Low), and detail thins with distance."],
+["4.5.0","The world answers a breakthrough","Pillars of light and ground shockwaves that grow with the realm; the sky takes the realm's colour."],
+["4.4.0","Techniques glow in their element's colour","Each element gets a core, body and outer-glow colour; pale elements gain a steel-blue edge."],
+["4.3.0","A tidier HUD","Notices step below boss bars and damage numbers keep clear of nameplates."],
+["4.2.0","Foes that match your realm","Rogue cultivators now scale with your realm, checked by a matchup test at realms 1 to 20."],
+["4.1.0","Cultivation speed, softened and explained","Bonuses soften past double speed, and the menu shows a hover breakdown of every source."],
+["4.0.0","Early-game pacing","Realms 1 to 5 take longer, and pills are reworked. The v4 roadmap turns back to the mortal realm."],
+["3.24.0","Celestial posts","Take office at the Celestial Registry Desk in the Jade Cloud City, with bureaus, ranks, salary and rival officials."],
+["3.23.0","Incense and worship","Once ascended, an Altar of Incense founds a temple to you. Faith, prayers, and the cost of neglect."],
+["3.22.0","Sky vessels","Qi parts for Create Aeronautics block ships, or Myriad Dao's own airship without it. Sky pirates, and a sect mountain you can raise."],
+["3.21.0","Founding your own Dao","Hold up to three manuals of your own; fuse two perfected manuals whose elements pair."],
+["3.20.0","Clashing elements","The five-phase overcoming cycle comes to combat, and most foes now have an element."],
+["3.19.1","Dream Lotus","A second illusion manual, with arts like Cicada Shell."],
+["3.19.0","Body and illusion arts","Heaven-and-Earth Body Canon and the Mirror Flower illusions, learnable on any path."],
+["3.18.0","Living opponents","Cultivator foes fight smarter and can lose their nerve."],
+["3.17.0","Sword insight","Mixing blows builds Flow, and every weapon answers a deflect its own way."],
+["3.16.0","Elemental affinity and a world of manuals","You are born with an affinity and grow it by living; manuals are found across the world."],
+["3.15.0","Practice and enlightenment","Manual layers grow through use, with a comprehension bar per manual."],
+["3.14.0","Technique rework","420 technique nodes become 95 nine-layer manuals, with heart methods and spirit roots."],
+["3.13.0","Faces of the world","Every NPC is born a man or a woman with a build and height of their own."],
+["3.12.0","Sect careers","Join NPC sects through their hall; the Immortal Realm's sky and the meridian chart are redrawn."],
+["3.11.1","Meridian chart, atlas and slower clouds","Early and mid-game clean-up, part 2."],
+["3.11.0","A calmer HUD","The HUD shows what matters at the moment instead of everything at once."],
+["3.10.0","Festivals of the lunar year","Twelve eight-day months that keep step with the moon: Lantern Night, the Ghost Moon and the Moon Gathering, plus the Lunar Almanac."],
+["3.9.0","The Dragon Gate and spirit cuisine","The eighth profession, and a spirit carp that can leap the Dragon Gate."],
+["3.8.0","The inner world","The Mustard Seed Seal's pocket world becomes a floating land that grows with you and keeps its own time."],
+["3.7.0","Meridians","An ink chart of twelve meridians and eight extraordinary vessels: 104 points to open."],
+["3.6.0","Puppet Craft","The seventh profession: puppets that fight on your strings, and a second soul body at the summit."],
+["3.5.0","Magic treasures","Treasures refined into your soul and set loose, each with a gift when awakened."],
+["3.4.0","A new way to fight","Martial stances with mastery, shown on the HUD."],
+["3.3.0","Hidden identity","Aura Concealment at realm 4."],
+["3.2.0","Sovereigns of the Peaks","Five overlords of the Immortal Realm with Primordial-grade weapons and new inheritances."],
+["3.1.0","Beyond the twentieth realm","Five new realms (21 to 25) on every path."],
+["3.0.2","The Jade Cloud Celestial City","A walled city of jade and gold in three tiers on a snowy summit."],
+["3.0.1","Mountains of the Immortal Realm","A 1024-block-tall world of ranges from forested valleys to snowy crowns."],
+["3.0.0","Ascension","The Immortal Realm of Ten Thousand Peaks opens above the lower realms."],
+["2.33.0","Ruins that stand, arts within reach","Techniques can be learned realms earlier; beasts learn any beast discipline."],
+["2.32.0","A sweep through every art","Every technique archetype cast, checked and fixed."],
+["2.31.0","The path shows in every art","Arts wear their path's look; missed parries have a cooldown."],
+["2.30.0","Reading the blade","Telegraphed blows show a gold star and a chime; NPC cultivators wind up."],
+["2.29.0","Mirrors, masters and schools","Heart Demons mirror you, and Sword Intent mastery arrives in six stages."],
+["2.28.0","Stilling the heart","Demonic corruption can be settled by meditation."],
+["2.27.0","Five ways, many faces","Every path cultivates differently."],
+["2.26.0","Paths apart","Each path gets a signature art and a trade-off."],
+["2.25.0","The ways of using a technique","Charged, channelled and other ways to cast."],
+["2.24.0","Landmarks, gates and the turning sky","Distant landmarks, strength-gated secrets, and a world that changes with the hour."],
+["2.23.0","Whispers and hidden abodes","Sealed cave abodes and rumours worth following."],
+["2.22.0","Wandering the world","Treasure births marked by pillars of light, and a map of where you have been."],
+["2.21.0","Open secret realms","Rifts open onto floating isles over a sea of clouds."],
+["2.20.0","Breakthrough rites","Each major breakthrough opens a painted rite with a verse and a trial."],
+["2.19.0","Training","Every practice can be played by hand or left on AFK."],
+["2.18.0","VFX pass","Every element hits in its own way; vanilla particles are gone from techniques."],
+["2.17.1","Structure audit","All 74 sites audited; sites repair themselves when you approach."],
+["2.17.0","Polish pass","Furnace and forge redone in the painted style; technique balance."],
+["2.16.0","Duels, Dao weather and domain wars","Ultimate banners, combo chains and clashing domains."],
+["2.15.0","Seals, combos, clashing worlds","Hand seals before ultimates and 12 element combos."],
+["2.14.0","The heavens answer every ultimate","Every ultimate paints the sky in its element."],
+["2.13.0","Domains and painted icons","Domains rewrite the world around you; technique icons become small paintings."],
+["2.12.0","Breakthroughs, tribulations and records","Breakthrough cutscenes and the tribulation panel."],
+["2.11.0","Sect tools and loadouts","The Sect Map, a live calendar and technique loadouts."],
+["2.10.0","A crafted look","Lacquer-and-silk menus and a new HUD with a bronze lotus medallion."],
+["2.9.0","Modern menus","One shared menu look with a dock; I opens the Sect Hall."],
+["2.8.0","Weddings, lineages and more","Weddings, the Family Hearth, trials, politics, tournaments and ventures."],
+["2.7.0","The Dao Codex","A six-chapter guide and quest line, living rivals and disciple ranks."],
+["2.6.0","Dual cultivation and players","Cultivate beside your Dao Companion; everything works with players too."],
+["2.5.0","Living sects and people","Conversations, personalities and friendship."],
+["2.4.0","Intact structures","Sites generate cleanly beside other world-generation mods; worthy foes are judged against you."],
+["2.3.1","Pill balance","Cultivation pills toned down."],
+["2.3.0","The sea","The Sunken Dragon Palace and the Drowned Sect of the Azure Tide."],
+["2.2.1","Cavern sites","Roofed-world sites sit on cavern floors; sect buildings use the new architecture."],
+["2.2.0","Overlords, art and secret realms","Every overlord gets a fixed rank tied to a realm."],
+["2.1.0","Forging, part two","Grade-by-grade forging and legendary blueprints."],
+["2.0.0","Professions","Six professions with arts and ranks from Novice to Saint."],
+["1.9","Spirit beasts and architecture","Beasts grow with you, the roster, beast realms and bond; every site rebuilt in traditional style."],
+["1.8","A living world","72 sites, settlements, disciples, world events, body and soul tempering, soul form and reincarnation."],
+["1.7","Breakthroughs and aerial arts","Breakthrough foundations and Heavenly Escape Arts."],
+["1.6","Shaders, sound and peak arts","Optional Veil bloom, 53 original sounds and the five Peak Arts."],
+["1.5","VFX overhaul","A client particle system and layered effects."],
+["1.4","Heart Demons and tribulations","Heart Demon trials, tribulation variety, Dao comprehension, beast fusion and herb aging."],
+["1.3","Skill, not chance","Alchemy and forging become minigames; JEI support."],
+["1.2","Guard and deflect","Right-click guard, 3x cultivation speed and Epic Fight compatibility."],
+["1.1","Visual overhaul","The custom VFX engine, an ornate HUD, rebuilt beasts and the Nine-Tailed Fox."],
+["1.0","The first release","Five paths of 20 realms, posture combat, 16 overlords, secret realms, alchemy, blacksmithing and sects."]];
+const ERA=v=>"v"+v.split(".")[0];
+const ERAN={v6:"v6 · A world that moves",v5:"v5 · Ink and light",v4:"v4 · The mortal realm",v3:"v3 · Ascension",v2:"v2 · Professions and people",v1:"v1 · The foundation"};
+let era="all";
+const eras=document.getElementById("eras");
+eras.innerHTML=["all","v6","v5","v4","v3","v2","v1"].map(e=>`<button type="button" class="era" data-e="${e}" aria-pressed="${e===era}">${e==="all"?"All":e}</button>`).join("");
+eras.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;era=b.dataset.e;for(const x of eras.children)x.setAttribute("aria-pressed",x===b);render()});
+const q=document.getElementById("q");q.addEventListener("input",()=>render());
+const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const render=()=>{const t=q.value.trim().toLowerCase();let last="",n=0,h="";
+ for(const [v,ti,d] of LOG){if(era!=="all"&&ERA(v)!==era)continue;if(t&&!(v+" "+ti+" "+d).toLowerCase().includes(t))continue;n++;const e=ERA(v);if(e!==last){h+=`<li class="erah" style="display:block">${ERAN[e]}</li>`;last=e}
+  h+=`<li><div class="v">v${v}</div><div><h3>${esc(ti)}${v===LOG[0][0]?'<span class="cur">current</span>':""}</h3><p>${esc(d)}</p></div></li>`}
+ document.getElementById("log").innerHTML=h||`<li class="empty" style="display:block">No release mentions that. Try another word.</li>`;
+ document.getElementById("count").textContent=`${n} of ${LOG.length} releases`};
+render();
+}
+</script>
+</body>
+</html>
