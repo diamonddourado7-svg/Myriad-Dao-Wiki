@@ -109,7 +109,7 @@ footer .g{font:40px "Ma Shan Zheng",serif;color:var(--goldB);display:block}
     <h1>Myriad Dao Cultivation Wiki</h1>
     <p>Begin as a mortal and rise to rule the heavens. A xianxia cultivation overhaul for Minecraft that needs no other mods.</p>
    </div>
-   <div class="meta"><span class="chip">Version 6.6.0</span><span class="chip">Minecraft 1.21.1</span><span class="chip">NeoForge 21.1.x</span></div>
+   <div class="meta"><span class="chip">Version 6.7.0</span><span class="chip">Minecraft 1.21.1</span><span class="chip">NeoForge 21.1.x</span></div>
   </div>
   <nav class="scroll" aria-label="Sections">
    <a href="#start">Getting started</a><a href="#paths">Paths</a><a href="#breakthrough">Breakthroughs</a><a href="#combat">Combat</a><a href="#controls">Controls</a><a href="#professions">Professions</a><a href="#beasts">Spirit beasts</a><a href="#overlords">Overlords</a><a href="#worlds">Worlds</a><a href="#sects">Sects</a><a href="#changelog">Changelog</a>
@@ -228,7 +228,7 @@ footer .g{font:40px "Ma Shan Zheng",serif;color:var(--goldB);display:block}
 <section class="band sec" id="sects"><div class="wrap">
  <div class="head"><span class="g">宗門</span><h2>Sects and society</h2><p>The world is full of people with moods, memories and ambitions of their own.</p></div>
  <div class="grid">
-  <div class="card"><h3>Found a sect</h3><p>Place a Sect Founding Stele. Disciples build it, take jobs, eat, sleep, cultivate and rise to Elder. Upgrade halls, send caravans and expeditions, answer petitions, and go to war with rivals or ally with them. <kbd>I</kbd> opens the Sect Hall.</p></div>
+  <div class="card"><h3>Found a sect</h3><p>Place a Sect Founding Stele. Disciples build it, take jobs, eat, sleep, cultivate and rise to Elder. Upgrade halls, send caravans and expeditions, answer petitions, and go to war with rivals. Send envoys, sign trade pacts and marry your heir into another sect, but watch for betrayal. <kbd>I</kbd> opens the Sect Hall.</p></div>
   <div class="card"><h3>Talk to everyone</h3><p>NPCs have personalities, moods and affection. Befriend them, give gifts, and take a Dao Companion (NPC or player) for a wedding, dual cultivation and children who inherit your bloodline.</p></div>
   <div class="card"><h3>Hide your realm</h3><p>Aura Concealment, learned at realm 4, makes the world read you as a third of your true realm, until the young master who looked down on you learns otherwise.</p></div>
   <div class="card"><h3>The mortal realm</h3><p>Towns with drifting prices, caravans, festivals, plagues to cure, wanted posters, land deeds, and magistrates ruling under a seasonal imperial edict.</p></div>
@@ -245,7 +245,7 @@ footer .g{font:40px "Ma Shan Zheng",serif;color:var(--goldB);display:block}
   <span class="count" id="count"></span>
  </div>
  <ul class="log" id="log"></ul>
- <div class="card" style="margin-top:28px"><h3>Next on the road: 6.7 Sect diplomacy</h3><p>Envoys, trade pacts and marriages between sect heirs, built on the existing alliances, with betrayals that can start wars. It completes the v6 roadmap, "a world that moves".</p></div>
+ <div class="card" style="margin-top:28px"><h3>The v6 roadmap is complete</h3><p>With 6.7 Sect diplomacy, every stage of "a world that moves" has shipped: qi tides, bounties, epidemics, the dynasty, land deeds, disciple stories, heart demons that remember and sect diplomacy.</p></div>
 </div></section>
 </main>
 
@@ -316,6 +316,7 @@ const WORLDS=[["Overworld","Grey tiles and red columns. Mortal towns, villages, 
 document.getElementById("worldCards").innerHTML=WORLDS.map(([n,d])=>`<div class="card"><h3>${n}</h3><p>${d}</p></div>`).join("");
 
 const LOG=[
+["6.7.0","Sect diplomacy","The Sect Hall's Politics tab gains envoys, trade pacts that pay spirit stones each morning, and marriages between sect heirs. Honourable sects keep their word; scheming ones may break a pact, loot your treasury and march on you."],
 ["6.6.0","Heart demons that remember","Your Dao heart keeps a ledger of up to twelve named regrets: townsfolk you cut down, disciples you lost, rivals you humiliated. The heart-demon trial turns them against you."],
 ["6.5.0","Disciple stories","Personal disciples gain loyalty (0 to 100) and arcs of their own: an old grudge, a first love, a pull toward the demonic path. Neglected disciples may leave; well-taught ones can surpass you in one art."],
 ["6.4.0","Land deeds","Survey with a compass; a reading of 55 or more marks land you can buy. A deed brings a house that grows from a blueprint and spirit-vein fields that pay rent in spirit stones."],
