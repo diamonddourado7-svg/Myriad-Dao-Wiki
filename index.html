@@ -245,7 +245,7 @@ footer .g{font:40px "Ma Shan Zheng",serif;color:var(--goldB);display:block}
   <span class="count" id="count"></span>
  </div>
  <ul class="log" id="log"></ul>
- <div class="card" style="margin-top:28px"><h3>The v6 roadmap is complete</h3><p>With 6.7 Sect diplomacy, every stage of "a world that moves" has shipped: qi tides, bounties, epidemics, the dynasty, land deeds, disciple stories, heart demons that remember and sect diplomacy.</p></div>
+ <div class="card" style="margin-top:28px"><h3>Next on the road: 7.5 and 7.6</h3><p>The rest of v7 adds no new systems. 7.5 balances the economy: prices, rewards and income across shops, quests, bounties, deeds, sect missions and stone gambling. 7.6 polishes every screen at small and large window sizes. After v7 comes a restyle of effects, icons and models.</p></div>
 </div></section>
 </main>
 
@@ -434,10 +434,10 @@ const LOG=[
 ["1.1","Visual overhaul","The custom VFX engine, an ornate HUD, rebuilt beasts and the Nine-Tailed Fox."],
 ["1.0","The first release","Five paths of 20 realms, posture combat, 16 overlords, secret realms, alchemy, blacksmithing and sects."]];
 const ERA=v=>"v"+v.split(".")[0];
-const ERAN={v6:"v6 · A world that moves",v5:"v5 · Ink and light",v4:"v4 · The mortal realm",v3:"v3 · Ascension",v2:"v2 · Professions and people",v1:"v1 · The foundation"};
+const ERAN={v7:"v7 · Fixes and balance",v6:"v6 · A world that moves",v5:"v5 · Ink and light",v4:"v4 · The mortal realm",v3:"v3 · Ascension",v2:"v2 · Professions and people",v1:"v1 · The foundation"};
 let era="all";
 const eras=document.getElementById("eras");
-eras.innerHTML=["all","v6","v5","v4","v3","v2","v1"].map(e=>`<button type="button" class="era" data-e="${e}" aria-pressed="${e===era}">${e==="all"?"All":e}</button>`).join("");
+eras.innerHTML=["all","v7","v6","v5","v4","v3","v2","v1"].map(e=>`<button type="button" class="era" data-e="${e}" aria-pressed="${e===era}">${e==="all"?"All":e}</button>`).join("");
 eras.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;era=b.dataset.e;for(const x of eras.children)x.setAttribute("aria-pressed",x===b);render()});
 const q=document.getElementById("q");q.addEventListener("input",()=>render());
 const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
