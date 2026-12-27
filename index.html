@@ -109,7 +109,7 @@ footer .g{font:40px "Ma Shan Zheng",serif;color:var(--goldB);display:block}
     <h1>Myriad Dao Cultivation Wiki</h1>
     <p>Begin as a mortal and rise to rule the heavens. A xianxia cultivation overhaul for Minecraft that needs no other mods.</p>
    </div>
-   <div class="meta"><span class="chip">Version 8.0.1</span><span class="chip">Minecraft 1.21.1</span><span class="chip">NeoForge 21.1.x</span></div>
+   <div class="meta"><span class="chip">Version 9.0.0</span><span class="chip">Minecraft 1.21.1</span><span class="chip">NeoForge 21.1.x</span></div>
   </div>
   <nav class="scroll" aria-label="Sections">
    <a href="#start">Getting started</a><a href="#paths">Paths</a><a href="#breakthrough">Breakthroughs</a><a href="#combat">Combat</a><a href="#controls">Controls</a><a href="#professions">Professions</a><a href="#beasts">Spirit beasts</a><a href="#overlords">Overlords</a><a href="#worlds">Worlds</a><a href="#sects">Sects</a><a href="#changelog">Changelog</a>
@@ -152,10 +152,11 @@ footer .g{font:40px "Ma Shan Zheng",serif;color:var(--goldB);display:block}
    <li><b>36 bloodlines</b>, each with an active Bloodline Art on <kbd>B</kbd>. Rarer bloodlines give bigger boosts. A Bloodline Awakening Pill rerolls it, never lowering the rarity.</li>
    <li><b>14 heart methods</b> set the nature of your qi. Arts that match it are strong; arts that clash risk qi deviation.</li></ul></div>
   <div><h3>What you build</h3><ul class="dot">
-   <li><b>95 martial manuals</b> of nine layers, each ending in a cinematic ultimate. Layers grow as you use the art.</li>
+   <li><b>26 Daos</b> with about 140 techniques in four grades: Mortal, Earth, Heaven and Immortal. Learn them with insight, which you earn by fighting well, and master each one from Initial to Perfected.</li>
+   <li><b>Technique slots</b>: 4 to start, one more at realms 4, 7, 10, 13 and 16, plus an ultimate slot. Slots can be tempered: Quick, Thrift, Resonance or Echo.</li>
    <li><b>Meridians</b>: open 104 acupoints across the twelve meridians and eight extraordinary vessels, up to the Microcosmic and Macrocosmic Orbits.</li>
    <li><b>Body and soul tempering</b>, soul form and soul clones, secluded cultivation, dual cultivation, and reincarnation at the peak of realm 20.</li>
-   <li><b>Your own Dao</b>: fuse two perfected manuals whose elements pair, and hold up to three manuals of your own.</li></ul></div>
+   <li><b>Your own techniques</b>: from Dao Seed onward, pick a form, up to two essences, a weight and a name. At Dao Heart you can weave in a second Dao.</li></ul></div>
  </div>
 </div></section>
 
@@ -175,6 +176,8 @@ footer .g{font:40px "Ma Shan Zheng",serif;color:var(--goldB);display:block}
  <div class="head"><span class="g">武</span><h2>Combat</h2><p>Posture, deflection and the five phases. Clicking alone will not carry you far.</p></div>
  <div class="cols">
   <div><ul class="dot">
+   <li><b>Weight and stamina</b>: a swing has a wind-up, a moment it lands and a recovery. Click for a light blow, sneak and click for a heavy one, and hold a heavy to charge it. Swings, dodges and blocked blows cost stamina.</li>
+   <li><b>Every Dao fights its own way</b>: frost chills until foes freeze, star marks join into constellations, space sets anchors, poison stacks and spreads, soul crushes posture, demonic arts are paid for in blood.</li>
    <li><b>Posture</b>: hits, guarded blows and deflections fill it. When it breaks, your next melee hit is a <b>Deathblow</b> (triple damage; bosses take 2x plus 8% of max health).</li>
    <li><b>Deflect</b> by pressing guard within about 0.3 s of a hit. It negates damage, smashes the attacker's posture and restores qi. Spamming guard shrinks the window.</li>
    <li><b>Perilous</b> attacks glow red and cannot be guarded: dodge with <kbd>C</kbd> or jump. Every telegraphed blow shows a gold star and a chime first.</li>
@@ -245,7 +248,7 @@ footer .g{font:40px "Ma Shan Zheng",serif;color:var(--goldB);display:block}
   <span class="count" id="count"></span>
  </div>
  <ul class="log" id="log"></ul>
- <div class="card" style="margin-top:28px"><h3>Next on the road: 7.5 and 7.6</h3><p>The rest of v7 adds no new systems. 7.5 balances the economy: prices, rewards and income across shops, quests, bounties, deeds, sect missions and stone gambling. 7.6 polishes every screen at small and large window sizes. After v7 comes a restyle of effects, icons and models.</p></div>
+ <div class="card" style="margin-top:28px"><h3>Next on the road: the structures</h3><p>With techniques, effects and models rebuilt in v9, the buildings come next: temples, sects, towns and tombs brought up to the same standard.</p></div>
 </div></section>
 </main>
 
@@ -302,7 +305,7 @@ s.addEventListener("click",e=>{const g=e.target.closest(".node");if(!g)return;se
 s.addEventListener("keydown",e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d===undefined)return;e.preventDefault();sel=Math.max(0,Math.min(24,sel+d));plate();draw();s.querySelector(`.node[data-i="${sel}"]`)?.focus()});
 const ro=new ResizeObserver(draw);ro.observe(s);plate();draw();
 
-const KEYS=[["K","Cultivation menu"],["R","Cast selected technique"],["Alt+1–9","Cast slot 1–9"],["Z","Cycle technique slot"],["` (hold)","Technique wheel"],["V","Meditate"],["Right-click hold / X","Guard; tap just before a hit to deflect"],["C","Dodge"],["G","Weapon art"],["B","Bloodline art (sneak: beast fusion)"],["N","Peak Art"],["P","Soul form"],["O","Soul clone orders"],["Y","Spirit beast roster"],["U","Profession art (sneak: cycle)"],[".","Cycle martial stance"],["]","Arts of the Brush"],["H","Over-the-shoulder camera"],["J","Spatial storage"],["Caps Lock","Spirit sense"],[",","Atlas"],["I","Sect Hall"],["[ / ]","Previous / next menu"],["Tab","Switch menu section"]];
+const KEYS=[["K","Cultivation menu"],["R","Cast selected technique"],["Alt+1–9","Cast slot 1–9"],["Alt+0","Cast the ultimate slot"],["Z","Cycle technique slot"],["` (hold)","Technique wheel"],["V","Meditate"],["Right-click hold / X","Guard; tap just before a hit to deflect"],["C","Dodge"],["G","Weapon art"],["B","Bloodline art (sneak: beast fusion)"],["N","Peak Art"],["P","Soul form"],["O","Soul clone orders"],["Y","Spirit beast roster"],["U","Profession art (sneak: cycle)"],[".","Cycle martial stance"],["]","Arts of the Brush"],["H","Over-the-shoulder camera"],["J","Spatial storage"],["Caps Lock","Spirit sense"],[",","Atlas"],["I","Sect Hall"],["[ / ]","Previous / next menu"],["Tab","Switch menu section"]];
 let kr="";for(let i=0;i<KEYS.length;i+=2){const a=KEYS[i],b=KEYS[i+1]||["",""];kr+=`<tr><td><kbd>${a[0]}</kbd></td><td>${a[1]}</td><td>${b[0]?`<kbd>${b[0]}</kbd>`:""}</td><td>${b[1]}</td></tr>`}
 document.getElementById("keys").innerHTML=kr;
 
@@ -316,6 +319,7 @@ const WORLDS=[["Overworld","Grey tiles and red columns. Mortal towns, villages, 
 document.getElementById("worldCards").innerHTML=WORLDS.map(([n,d])=>`<div class="card"><h3>${n}</h3><p>${d}</p></div>`).join("");
 
 const LOG=[
+["9.0.0","The Dao made manifest","The biggest update so far. Manuals give way to 26 Daos with about 140 techniques, learned with insight, taught by masters or created by you. Weapon swings have weight and cost stamina. Every built-in technique has its own effect made in Blender. People are rebuilt in blocks with layered robes, beasts are sculpted with fur and scales, and weapons, crafting blocks and menus are redone. Worlds from v8 convert on opening; back them up first."],
 ["8.0.1","Epic Fight 21.17 support","Works with the latest Epic Fight (21.17.x), whose new event system stopped the game from loading. Parries, dodges and hits under Epic Fight feed posture, deflects and deathblows again. An Epic Fight version the bridge can't use now only turns the bridge off with a log warning, instead of crashing."],
 ["8.0.0","Fellowship, fame and the long road","Parties with no friendly fire, shared quest credit and a HUD roster. Titles earned from feats: one shown beside your name, one empowered for a small blessing. Cultivators now age, and each realm lengthens their years. Ships high in the sky meet storm fronts and drifting ruins. A third effect style, Arcane runes, with rune magic circles and crystal domes."],
 ["7.6.0","Interface polish","Every menu and standalone screen checked at a cramped and a roomy GUI scale. The Training tab stacks its columns in narrow windows, Celestial Registry cards and the Almanac fit short pages, Arts of the Brush scales to fit, the Manuals list widens, and HUD editor labels stay readable."],
@@ -440,10 +444,10 @@ const LOG=[
 ["1.1","Visual overhaul","The custom VFX engine, an ornate HUD, rebuilt beasts and the Nine-Tailed Fox."],
 ["1.0","The first release","Five paths of 20 realms, posture combat, 16 overlords, secret realms, alchemy, blacksmithing and sects."]];
 const ERA=v=>"v"+v.split(".")[0];
-const ERAN={v7:"v7 · Fixes and balance",v6:"v6 · A world that moves",v5:"v5 · Ink and light",v4:"v4 · The mortal realm",v3:"v3 · Ascension",v2:"v2 · Professions and people",v1:"v1 · The foundation"};
+const ERAN={v9:"v9 · The Dao made manifest",v8:"v8 · Fellowship and fame",v7:"v7 · Fixes and balance",v6:"v6 · A world that moves",v5:"v5 · Ink and light",v4:"v4 · The mortal realm",v3:"v3 · Ascension",v2:"v2 · Professions and people",v1:"v1 · The foundation"};
 let era="all";
 const eras=document.getElementById("eras");
-eras.innerHTML=["all","v7","v6","v5","v4","v3","v2","v1"].map(e=>`<button type="button" class="era" data-e="${e}" aria-pressed="${e===era}">${e==="all"?"All":e}</button>`).join("");
+eras.innerHTML=["all","v9","v8","v7","v6","v5","v4","v3","v2","v1"].map(e=>`<button type="button" class="era" data-e="${e}" aria-pressed="${e===era}">${e==="all"?"All":e}</button>`).join("");
 eras.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;era=b.dataset.e;for(const x of eras.children)x.setAttribute("aria-pressed",x===b);render()});
 const q=document.getElementById("q");q.addEventListener("input",()=>render());
 const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
